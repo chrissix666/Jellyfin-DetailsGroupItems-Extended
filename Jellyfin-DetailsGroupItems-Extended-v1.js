@@ -267,7 +267,7 @@
   // Typography <p> in 12.x (body1: own font size, line height 1.5, letter
   // spacing 0.00938em; components/itemDetails/ItemDetailsMetadataList.tsx:30).
   // Without the line height our rows sat 2px lower than the native ones; the
-  // other values keep the label text itself identical (E-A7).
+  // other values keep the label text itself identical.
   const LABEL_METRICS = ["lineHeight", "fontSize", "letterSpacing", "fontWeight", "fontFamily"];
   function matchNativeLabel(box, label) {
     const native = box && box.querySelector(
@@ -678,7 +678,7 @@
   // 12.1 empties .itemDetailsGroup on every render of the page and React fills
   // it again a moment later (apps/legacy/controllers/itemDetails/index.js
   // 1001-1022); the throttled scan below then brought our rows back up to
-  // 750 ms later (flicker, E-A7). When a mutation removes one of our rows, the
+  // 750 ms later (flicker). When a mutation removes one of our rows, the
   // rows are re-applied inside the observer itself (before the next paint) for
   // ROW_LOST_WINDOW_MS after the loss, at most ROW_LOST_MAX_APPLIES times (our
   // own moves also remove nodes; the cap keeps that from looping before a
