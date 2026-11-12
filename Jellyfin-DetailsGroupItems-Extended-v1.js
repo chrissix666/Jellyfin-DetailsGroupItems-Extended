@@ -1,7 +1,22 @@
 (function () {
   "use strict";
 
-  const OMDB_API_KEY = "";    // Insert your OMDb API key here, 1000 requests per day with the OMDb free API key
+  // One copy per page, also when the Essentials plugin and the JavaScript Injector both load it.
+  if (window.__jfDetailsGroupItemsExtended) return;
+  window.__jfDetailsGroupItemsExtended = true;
+
+  // Settings from the Essentials plugin, merged over the defaults below; without it the defaults hold.
+  const essentials = (window.JellyfinEssentials && window.JellyfinEssentials.settings && window.JellyfinEssentials.settings.detailsGroupItemsExtended) || {};
+  function mergeSettings(target, source) {
+    Object.keys(source || {}).forEach(function (key) {
+      const value = source[key];
+      const nested = value && typeof value === "object" && !Array.isArray(value);
+      if (nested && target[key] && typeof target[key] === "object" && !Array.isArray(target[key])) mergeSettings(target[key], value);
+      else target[key] = value;
+    });
+  }
+
+  const OMDB_API_KEY = essentials.OMDB_API_KEY || "";    // Insert your OMDb API key here, 1000 requests per day with the OMDb free API key
   const SETTINGS = {
   // MOVIES
     movies: {
@@ -28,6 +43,7 @@
       boxoffice: "Box Office"
     }
   };
+  mergeSettings(SETTINGS, essentials.SETTINGS);
   const CACHE_TTL_MS = 1000 * 60 * 60 * 24;
   // A failed OMDb answer (no/invalid key, daily limit, network) is not asked
   // again for this long; a failed Jellyfin item request for FAIL_ITEM_MS.
